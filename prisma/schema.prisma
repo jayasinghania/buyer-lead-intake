@@ -1,0 +1,110 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  // The relation name "owner" here must match the one in the Buyer model
+  buyers    Buyer[]  @relation("owner")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Buyer {
+  id           String    @id @default(uuid())
+  fullName     String
+  email        String?
+  phone        String
+  city         City
+  propertyType PropertyType
+  bhk          BHK?
+  purpose      Purpose
+  budgetMin    Int?
+  budgetMax    Int?
+  timeline     Timeline
+  source       Source
+  status       Status    @default(New)
+  notes        String?   @db.Text
+  tags         String[]  @default([])
+  ownerId      String
+  // This defines the "owner" relation back to the User model
+  owner        User      @relation("owner", fields: [ownerId], references: [id])
+  updatedAt    DateTime  @updatedAt
+  createdAt    DateTime  @default(now())
+  // This adds the missing back-relation from BuyerHistory
+  history      BuyerHistory[]
+
+  @@index([ownerId])
+}
+
+model BuyerHistory {
+  id        String   @id @default(uuid())
+  buyerId   String
+  changedBy String
+  changedAt DateTime @default(now())
+  diff      Json
+  // This relation now correctly links back to the 'history' field in Buyer
+  buyer     Buyer    @relation(fields: [buyerId], references: [id])
+}
+
+enum City {
+  Chandigarh
+  Mohali
+  Zirakpur
+  Panchkula
+  Other
+}
+
+enum PropertyType {
+  Apartment
+  Villa
+  Plot
+  Office
+  Retail
+}
+
+enum BHK {
+  ONE
+  TWO
+  THREE
+  FOUR
+  STUDIO
+}
+
+enum Purpose {
+  Buy
+  Rent
+}
+
+enum Timeline {
+  ZERO_3M
+  THREE_6M
+  OVER_6M
+  Exploring
+}
+
+enum Source {
+  Website
+  Referral
+  Walk_in
+  Call
+  Other
+}
+
+enum Status {
+  New
+  Qualified
+  Contacted
+  Visited
+  Negotiation
+  Converted
+  Dropped
+}
