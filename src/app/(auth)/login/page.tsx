@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const router = useRouter();
+
   async function demoLogin(name: string, email?: string) {
     const res = await fetch("/api/auth/demo", {
       method: "POST",
@@ -17,15 +18,26 @@ export default function LoginPage() {
     }
   }
 
+  // Style object for the buttons to make them visible
+  const buttonStyle: React.CSSProperties = {
+    padding: '10px 20px',
+    backgroundColor: '#0070f3',
+    color: 'white',
+    border: 'none',
+    borderRadius: '5px',
+    cursor: 'pointer',
+    fontSize: '16px'
+  };
+
   return (
     <main style={{ padding: 20, fontFamily: 'sans-serif', textAlign: 'center' }}>
       <h1>Demo Login</h1>
       <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '1rem' }}>
-        <button onClick={() => demoLogin("Alice", "alice@example.com")} style={{ padding: '10px 20px' }}>Login as Alice</button>
-        <button onClick={() => demoLogin("Bob", "bob@example.com")} style={{ padding: '10px 20px' }}>Login as Bob</button>
+        <button onClick={() => demoLogin("Alice", "alice@example.com")} style={buttonStyle}>Login as Alice</button>
+        <button onClick={() => demoLogin("Bob", "bob@example.com")} style={buttonStyle}>Login as Bob</button>
       </div>
       <p>Or create a quick random demo user:</p>
-      <button onClick={() => demoLogin("Demo")} style={{ padding: '10px 20px' }}>Random demo</button>
+      <button onClick={() => demoLogin("Demo")} style={buttonStyle}>Random demo</button>
     </main>
   );
 }
