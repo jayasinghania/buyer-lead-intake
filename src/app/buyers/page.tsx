@@ -2,16 +2,15 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import BuyersTable from "@/components/BuyersTable";
+import ImportExportUI from "@/components/ImportExportUI"; // Add this import
 
 const PAGE_SIZE = 10;
 
-// Define the type for the props to ensure type safety
 interface BuyersPageProps {
   searchParams: { [key: string]: string | string[] | undefined };
 }
 
 export default async function BuyersPage({ searchParams }: BuyersPageProps) {
-  // Destructure each parameter we might use from searchParams
   const pageParam = searchParams['page'] ?? '1';
   const cityParam = searchParams['city'];
   const propertyTypeParam = searchParams['propertyType'];
@@ -22,7 +21,6 @@ export default async function BuyersPage({ searchParams }: BuyersPageProps) {
   const page = Number(pageParam);
   const skip = (page - 1) * PAGE_SIZE;
 
-  // Build the 'where' clause for the Prisma query using the destructured variables
   const where: any = {};
   if (cityParam) where.city = cityParam;
   if (propertyTypeParam) where.propertyType = propertyTypeParam;
@@ -37,7 +35,6 @@ export default async function BuyersPage({ searchParams }: BuyersPageProps) {
     ];
   }
 
-  // Fetch a page of buyers and the total count in parallel
   const [items, total] = await Promise.all([
     prisma.buyer.findMany({
       where,
@@ -53,9 +50,12 @@ export default async function BuyersPage({ searchParams }: BuyersPageProps) {
     <main style={{padding:20}}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h1>Buyers</h1>
-        <Link href="/buyers/new" style={{ padding: '8px 12px', background: '#007bff', color: 'white', textDecoration: 'none', borderRadius: '4px' }}>
-          + Create Lead
-        </Link>
+        <div style={{ display: 'flex', gap: '1rem' }}>
+          <ImportExportUI /> {/* Add the new component here */}
+          <Link href="/buyers/new" style={{ padding: '8px 12px', background: '#007bff', color: 'white', textDecoration: 'none', borderRadius: '4px' }}>
+            + Create Lead
+          </Link>
+        </div>
       </div>
       <BuyersTable items={items} total={total} page={page} pageSize={PAGE_SIZE} />
     </main>
