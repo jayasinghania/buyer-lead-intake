@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Buyer Lead Intake - Next.js & Prisma CRM
 
-## Getting Started
+A simple but powerful CRM application for managing real estate buyer leads, built with the T3 stack (Next.js App Router, TypeScript, Prisma, and PostgreSQL).
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+-   **Lead Management:** Full CRUD (Create, Read, Update, Delete) functionality for buyer leads.
+-   **Demo Authentication:** Simple cookie-based authentication for development and demonstration.
+-   **Validation:** Robust server-side and client-side validation using Zod.
+-   **History Tracking:** Every change to a lead is logged for a complete audit trail.
+-   **Concurrency Control:** Prevents users from overwriting each other's edits.
+-   **Bulk Operations:** CSV import and export functionality for managing data in bulk.
+-   **Unit Tested:** Core validation logic is covered by unit tests using Vitest.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How to Run Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1.  **Clone the repository:**
+    ```bash
+    git clone <your-repo-url>
+    cd buyer-lead-intake
+    ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-## Learn More
+3.  **Set up environment variables:**
+    Copy the `.env.example` file to a new file named `.env` and fill in your database connection string and a JWT secret.
+    ```
+    DATABASE_URL="postgresql://user:pass@host:port/dbname?schema=public"
+    JWT_SECRET="generate-a-long-random-string-for-this"
+    ```
 
-To learn more about Next.js, take a look at the following resources:
+4.  **Run the database migration:**
+    This will set up your database tables based on the Prisma schema.
+    ```bash
+    npx prisma migrate dev
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+    The application will be available at `http://localhost:3000`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Demo Usage
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+-   Navigate to `http://localhost:3000/login` to use the demo login system.
+-   The CSV import feature expects a file with headers matching the buyer model (e.g., `fullName`, `phone`, `city`, etc.).
+-   The rate limit is a simple in-memory implementation for demonstration purposes and will reset when the server restarts.
